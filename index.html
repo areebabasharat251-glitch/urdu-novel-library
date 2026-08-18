@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>اردو ناول لائبریری</title>
+
+    <style>
+
+    /* ===== MAIN PAGE ===== */
+
+    body {
+        margin: 0;
+        padding-top: 65px;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #ffd6e7, #d9f3ff, #fff1b8);
+        color: #3d214f;
+        text-align: center;
+        font-family: Georgia, serif;
+    }
+
+
+    /* ===== NAVIGATION ===== */
+
+    nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.92);
+    padding: 18px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+}
+
+    nav a {
+        text-decoration: none;
+        color: #8e3a75;
+        font-size: 18px;
+        font-weight: bold;
+        margin: 0 18px;
+    }
+
+    nav a:hover {
+        color: #d14d8b;
+    }
+
+
+    /* ===== HEADER ===== */
+
+    .header {
+        padding: 35px 20px 15px;
+    }
+
+    h1 {
+        font-size: 48px;
+        color: #8e3a75;
+        text-shadow: 2px 2px 5px #d8a7c8;
+    }
+
+    .header p {
+        font-size: 23px;
+        color: #496a81;
+    }
+
+
+    /* ===== WELCOME / SEARCH ===== */
+
+    .welcome {
+        padding: 35px 20px;
+    }
+
+    .welcome h2 {
+        font-size: 32px;
+        color: #8e3a75;
+    }
+
+    .welcome p {
+        font-size: 20px;
+    }
+
+    .welcome input {
+        width: 300px;
+        max-width: 70%;
+        padding: 13px;
+        border: 2px solid #d8a7c8;
+        border-radius: 25px;
+        font-size: 16px;
+        outline: none;
+    }
+
+    .welcome button {
+        padding: 13px 22px;
+        border: none;
+        border-radius: 25px;
+        background: #8e3a75;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        margin-right: 8px;
+    }
+
+    .welcome button:hover {
+        background: #d14d8b;
+    }
+
+
+    /* ===== NOVELS ===== */
+
+    .novels {
+        padding: 40px 20px;
+    }
+
+    .novels h2 {
+        font-size: 35px;
+        color: #8e3a75;
+    }
+
+    .novel-container {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        flex-wrap: wrap;
+    }
+
+    .novel-card {
+        width: 220px;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.88);
+        border-radius: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        transition: 0.3s;
+    }
+
+    .novel-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+    }
+
+
+    /* ===== BOOK COVERS ===== */
+
+    .book-cover {
+        height: 250px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #8e3a75, #d14d8b);
+        border-radius: 15px;
+        color: white;
+        font-size: 30px;
+        font-weight: bold;
+        text-align: center;
+        box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
+    }
+
+    .book-cover span {
+        line-height: 1.5;
+    }
+
+
+    /* ===== CARD TEXT ===== */
+
+    .novel-card h3 {
+        color: #7a3567;
+        font-size: 22px;
+    }
+
+    .author {
+        color: #777;
+        font-size: 15px;
+    }
+
+
+    /* ===== READ BUTTON ===== */
+
+    .novel-card button {
+        border: none;
+        padding: 10px 20px;
+        border-radius: 20px;
+        background: #8e3a75;
+        color: white;
+        cursor: pointer;
+    }
+
+    .novel-card button:hover {
+        background: #d14d8b;
+    }
+
+
+    /* ===== READING PAGE ===== */
+
+    .reading-page {
+        width: 80%;
+        max-width: 850px;
+        margin: 60px auto;
+        padding: 45px;
+        background: linear-gradient(135deg, #ffd6e7, #d9f3ff, #fff1b8);
+        border: 4px solid #8e3a75;
+        border-radius: 30px;
+        box-shadow: 0 12px 35px rgba(142, 58, 117, 0.3);
+        text-align: right;
+        line-height: 2.2;
+    }
+
+    .reading-page h2 {
+        text-align: center;
+        color: #8e3a75;
+        font-size: 38px;
+        text-shadow: 2px 2px 5px #e8b9d7;
+    }
+
+    .reading-page h3 {
+        color: #d14d8b;
+        font-size: 30px;
+        border-right: 6px solid #8e3a75;
+        padding-right: 12px;
+    }
+
+    .reading-page p {
+        font-size: 20px;
+        color: #49384f;
+        background: rgba(255, 255, 255, 0.7);
+        padding: 14px 20px;
+        border-radius: 15px;
+    }
+
+    .reading-page hr {
+        border: none;
+        height: 4px;
+        background: linear-gradient(to right, #8e3a75, #d14d8b, #8ecae6);
+        margin: 30px 0;
+    }
+.popular {
+    padding: 50px 20px;
+    margin: 40px auto;
+    width: 80%;
+    background: linear-gradient(135deg, #fff0f7, #e8f7ff, #fff8d6);
+    border-radius: 30px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.popular h2 {
+    color: #8e3a75;
+    font-size: 35px;
+    margin-bottom: 30px;
+}
+
+.popular-box {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.popular-item {
+    width: 230px;
+    padding: 20px;
+    background: rgba(255,255,255,0.85);
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+    transition: 0.3s;
+}
+
+.popular-item:hover {
+    transform: translateY(-8px);
+}
+
+.popular-item span {
+    font-size: 40px;
+}
+
+.popular-item h3 {
+    color: #d14d8b;
+    font-size: 22px;
+}
+
+.popular-item p {
+    color: #555555;
+    font-size: 16px;
+}
+.about {
+    width: 80%;
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 45px;
+    background: linear-gradient(135deg, #ffe0ef, #e0f5ff, #fff3c4);
+    border: 3px solid #d14d8b;
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(142, 58, 117, 0.2);
+    text-align: center;
+}
+
+.about h2 {
+    color: #8e3a75;
+    font-size: 36px;
+}
+
+.about p {
+    color: #49384f;
+    font-size: 20px;
+    line-height: 2;
+    background: rgba(255,255,255,0.6);
+    padding: 15px;
+    border-radius: 15px;
+}
+@media (max-width: 600px) {
+
+    nav a {
+        margin: 0 6px;
+        font-size: 14px;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+
+    .header p {
+        font-size: 18px;
+    }
+
+    .welcome input {
+        width: 80%;
+        margin-bottom: 10px;
+    }
+
+    .novel-card {
+        width: 80%;
+    }
+
+    .book-cover {
+        height: 230px;
+    }
+
+    .reading-page,
+    .about,
+    .popular {
+        width: 80%;
+        padding: 25px;
+    }
+
+    .reading-page h2,
+    .about h2,
+    .popular h2 {
+        font-size: 28px;
+    }
+
+    .reading-page p,
+    .about p {
+        font-size: 17px;
+    }
+}
+.footer {
+    margin-top: 60px;
+    padding: 35px 20px;
+    background: linear-gradient(135deg, #8e3a75, #d14d8b);
+    color: white;
+    text-align: center;
+}
+
+.footer h3 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.footer p {
+    font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+    <div id="home"></div>
+    <nav>
+    <a href="#home">Home</a>
+    <a href="#novels">Novels</a>
+    <a href="#authors">Authors</a>
+    <a href="#popular">Popular</a>
+    <a href="#about">About</a>
+</nav><div class="header">
+    <h1>📚 اردو ناول لائبریری</h1>
+    <p>آپ کی پسندیدہ کہانیوں کی دنیا ✨</p>
+</div>
+<section id="novels" class="novels"></section>
+    <h2>✨ مقبول ناول ✨</h2>
+
+    <div class="novel-container">
+
+        <div class="novel-card">
+            <div class="book-cover">
+    <span>میرا<br>پہلا<br>ناول</span>
+</div>
+
+    <h3>میرا پہلا ناول</h3>
+          <p class="author">✍️ مصنف: A R</p>
+            <p>ایک خوبصورت کہانی</p>
+            <button onclick="openNovel()">Read Novel</button>
+        </div>
+
+        <div class="novel-card">
+            <div class="book-cover">
+    <span>دل کی<br>دنیا</span>
+</div>
+            <h3>دل کی دنیا</h3>
+            <p class="author">✍️ مصنف: A R</p>
+            <p>محبت اور جذبات کی کہانی</p>
+            <button onclick="openNovel2()">Read Novel</button>
+        </div>
+
+        <div class="novel-card">
+            <div class="book-cover">
+    <span>خوابوں<br>کا سفر</span>
+</div>
+<p class="author">✍️ مصنف: A R</p>
+            <h3>خوابوں کا سفر</h3>
+            <p>ایک یادگار داستان</p>
+            <button onclick="openNovel3()">Read Novel</button>
+        </div>
+
+    </div><section class="welcome">
+    <h2>خوش آمدید 🌸</h2>
+    <p>اپنی پسندیدہ اردو کہانیاں تلاش کریں اور پڑھیں</p>
+<button onclick="testSearch()">TEST</button>
+    <input 
+    type="text" 
+    id="searchInput"
+    placeholder="ناول یا مصنف تلاش کریں..."
+    onkeyup="searchNovels()"
+>
+
+    <button>🔍 تلاش کریں</button>
+</section>
+<section id="authors" class="authors">
+
+    <h2>✍️ ہمارے مصنفین</h2>
+
+    <div class="author-container">
+
+        <div class="author-card">
+            <div class="author-icon">👩‍💻</div>
+            <h3>A R</h3>
+            <p>میرا پہلا ناول</p>
+        </div>
+
+        <div class="author-card">
+            <div class="author-icon">👩‍💻</div>
+           <h3>A R</h3>
+            <p>دل کی دنیا</p>
+        </div>
+
+        <div class="author-card">
+            <div class="author-icon">👩‍💻</div>
+            <h3>A R</h3>
+            <p>خوابوں کا سفر</p>
+        </div>
+
+    </div>
+
+</section>
+<section id="popular" class="popular">
+
+    <h2>🔥 مقبول ناول</h2>
+
+    <div class="popular-box">
+
+        <div class="popular-item">
+            <span>🥇</span>
+            <div>
+                <h3>دل کی دنیا</h3>
+                <p>محبت اور جذبات کی کہانی</p>
+            </div>
+        </div>
+
+        <div class="popular-item">
+            <span>🥈</span>
+            <div>
+                <h3>خوابوں کا سفر</h3>
+                <p>ایک یادگار داستان</p>
+            </div>
+        </div>
+
+        <div class="popular-item">
+            <span>🥉</span>
+            <div>
+                <h3>میرا پہلا ناول</h3>
+                <p>ایک خوبصورت کہانی</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+<section id="about" class="about">
+
+    <h2>🌸 ہمارے بارے میں</h2>
+
+    <p>
+        اردو ناول لائبریری ایک خوبصورت جگہ ہے
+        جہاں آپ مختلف اردو کہانیاں اور ناول پڑھ سکتے ہیں۔
+    </p>
+
+    <p>
+        ہماری کوشش ہے کہ قارئین کو ایک سادہ،
+        خوبصورت اور آسان reading experience ملے۔ 📚✨
+    </p>
+
+</section>
+<section id="readingPage" class="reading-page">
+
+    <h2>📖 میرا پہلا ناول</h2>
+
+    <p>✍️ مصنف: A R</p>
+
+    <hr>
+
+   <div id="chapter1">
+
+    <h3>باب اول</h3>
+
+    <p>
+        یہ آپ کے ناول کا پہلا باب ہے۔
+        یہاں سے آپ اپنی کہانی شروع کر سکتی ہیں۔
+    </p>
+
+    <p>
+        اپنی کہانی کے مزید پیراگراف یہاں لکھیں۔
+        آپ جتنی چاہیں تفصیل شامل کر سکتی ہیں۔
+    </p>
+
+</div>
+
+<div id="chapter2" style="display: none;">
+
+    <h3>باب دوم</h3>
+
+    <p>
+        یہ آپ کے ناول کا دوسرا باب ہے۔
+        یہاں کہانی کو آگے بڑھایا جا سکتا ہے۔
+    </p>
+
+    <p>
+        دوسرے باب کا متن یہاں لکھیں۔
+    </p>
+
+</div>
+
+<div class="chapter-buttons">
+
+    <button onclick="showChapter(1)">باب 1</button>
+
+    <button onclick="showChapter(2)">باب 2</button>
+
+</div>
+
+</section><section id="readingPage2" class="reading-page">
+
+   
+<section id="readingPage2" class="reading-page">
+
+    <h2>📖 دل کی دنیا</h2>
+
+    <p>✍️ مصنف: A R</p>
+
+    <hr>
+
+    <h3>باب اول</h3>
+
+    <p>
+        یہ دل کی دنیا کا پہلا باب ہے۔
+        یہاں آپ اپنی کہانی کا آغاز لکھ سکتی ہیں۔
+    </p>
+
+    <p>
+        اپنی کہانی کے مزید پیراگراف یہاں شامل کریں۔
+    </p>
+
+</section>
+<section id="readingPage3" class="reading-page">
+
+    <h2>📖 خوابوں کا سفر</h2>
+
+    <p>✍️ مصنف: A R</p>
+
+    <hr>
+
+    <h3>باب اول</h3>
+
+    <p>
+        یہ خوابوں کا سفر کا پہلا باب ہے۔
+        یہاں آپ اپنی کہانی کا آغاز لکھ سکتی ہیں۔
+    </p>
+
+    <p>
+        اپنی کہانی کے مزید پیراگراف یہاں شامل کریں۔
+    </p>
+
+</section>
+    <script>
+function openNovel() {
+    let page = document.getElementById("readingPage");
+
+    page.scrollIntoView({
+        behavior: "smooth"
+    });
+}function showChapter(chapter) {
+
+    document.getElementById("chapter1").style.display = "none";
+    document.getElementById("chapter2").style.display = "none";
+
+    document.getElementById("chapter" + chapter).style.display = "block";
+}function openNovel2() {
+    let page = document.getElementById("readingPage2");
+
+    page.scrollIntoView({
+        behavior: "smooth"
+    });
+}
+function openNovel3() {
+    let page = document.getElementById("readingPage3");
+
+    page.scrollIntoView({
+        behavior: "smooth"
+    });
+}
+function searchNovels() {
+    let search = document.getElementById("searchInput").value.toLowerCase().trim();
+    let cards = document.querySelectorAll(".novel-card");
+
+    cards.forEach(function(card) {
+        let title = card.querySelector("h3").innerText.toLowerCase();
+
+        if (
+            search === "" ||
+            title.includes(search) ||
+            (search === "dil" && title.includes("دل")) ||
+            (search === "khwab" && title.includes("خواب")) ||
+            (search === "safar" && title.includes("سفر")) ||
+            (search === "pehla" && title.includes("پہلا"))
+        ) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+    });
+}
+
+function testSearch() {
+    alert("JavaScript working hai! ✅");
+}
+</script>
+<footer class="footer">
+
+    <h3>📚 اردو ناول لائبریری</h3>
+
+    <p>کہانیوں کی دنیا میں خوش آمدید ✨</p>
+
+    <p>© 2026 Urdu Novel Library</p>
+
+</footer>
+</body>
+</html>
